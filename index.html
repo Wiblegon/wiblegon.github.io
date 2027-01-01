@@ -230,7 +230,7 @@ $$('[data-t]').forEach(b=>{b.onpointerenter=e=>e.pointerType==='mouse'&&goster(b
 
 // ================= tokenlar ve yayina gonderme (#/medya) =================
 const SUNUCU=window.MEDYA_SUNUCU||'https://kick-medya.wiblegon.workers.dev';
-const TUR=[['foto','Foto',25,'Seçtiğin foto ekrana gelir.'],['ses','Ses',50,'Seçtiğin ses yayında çalar.'],['video','Video',100,'Seçtiğin kısa video oynar.'],['sinav','Şınav',200,'Kaç şınav çekeceğimi sen seçersin.'],['tts','TTS',250,'Yazdığın mesaj yayında okunur.'],['korku','Jumpscare',300,'Korku oyununda ekranıma fırlar.']];
+const TUR=[['foto','Foto',25,'Seçtiğin foto ekrana gelir.'],['ses','Ses',50,'Seçtiğin ses yayında çalar.'],['video','Video',100,'Seçtiğin kısa video oynar.'],['sinav','Şınav',200,'Kaç şınav çekeceğimi sen seçersin.'],['tts','TTS',250,'Yazdığın mesaj yayında okunur.'],['korku','Jumpscare',300,'Bir anda ekranıma ve yayına fırlar.']];
 const dep=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch{return null}};
 let jeton=dep('medya'),ben=null,med=[],sesl=[],dur={acik:false,yayin:false},mt='tts',hazir=false,bozuk=false,metin='',adet=1,sesSec=null,sonOdul={};
 {const h=location.hash;if(h.startsWith('#oturum=')){jeton=h.slice(8);dep('medya',jeton);history.replaceState(null,'',location.pathname+'#/medya')}else if(h==='#giris-olmadi'){history.replaceState(null,'',location.pathname+'#/medya');setTimeout(()=>soyle('Kick girişi tamamlanmadı, bir daha dene.'),600)}}
@@ -256,7 +256,7 @@ function hal(n=1){const h=hakki(mt);
  if(!dur.yayin&&!ben.sahip)return['Yayın kapalı',0,'Yayın açılınca gönderebilirsin, tokenın duruyor.'];
  if(!dur.acik)return['Şu an gönderilemiyor',0,'Yayın ekranı bağlı değil, tokenın duruyor.'];
  if(mt==='tts'&&!dur.tts)return['Şu an kapalı',0,'Mesaj okuma şu an kapalı, tokenın duruyor.'];
- if(mt==='korku'&&!dur.korku)return['Şu an kapalı',0,'Jumpscare yalnız korku oyununda açılır, tokenın duruyor.'];
+ if(mt==='korku'&&!dur.korku)return['Şu an kapalı',0,'Ben yayında açınca gönderebilirsin, tokenın duruyor.'];
  return['Yayına gönder',1,`${n} token kullanılır, ${h-n} kalır.`]}
 const alt='<div class="gon"><button id="gon"></button><p></p></div>';let secili=null,mesgul=false;
 function dugme(){const g=$('#gon');if(!g)return;const n=mt==='sinav'?adet:1,h=hal(n),sec=['foto','ses','video','korku'].includes(mt);let y=h[0],ac=h[1],a=h[2];if(ac===1&&sec&&!secili){ac=0;y='Önce birini seç'}
